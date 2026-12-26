@@ -1,0 +1,103 @@
+@font-face { font-family: Barlow; font-weight: 400; src: url(barlow-400.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Barlow; font-weight: 600; src: url(barlow-600.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url(barlow-condensed-600.woff2) format("woff2"); font-display: swap }
+
+:root {
+  --tinta: #16241d; --suave: #52625a; --fundo: #e4eae5; --papel: #fff; --linha: #c5d0c8;
+  --verde: #0b5a3c; --amarelo: #f3c316; --vermelho: #ad2418; --azul: #28418f;
+  /* A borda dos envelopes aéreos brasileiros. */
+  --aereo: repeating-linear-gradient(-55deg, var(--verde) 0 14px, var(--papel) 14px 22px, var(--amarelo) 22px 36px, var(--papel) 36px 44px);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 1rem/1.45 Barlow, system-ui, sans-serif }
+.largura { max-width: 1180px; margin: 0 auto; padding: 0 24px }
+h1, h2, p, ul, ol { margin: 0; padding: 0 }
+ul, ol { list-style: none }
+
+header { background: var(--papel); padding-top: 10px; background-image: var(--aereo); background-size: 100% 10px; background-repeat: no-repeat }
+header .largura { display: flex; align-items: baseline; gap: 8px 28px; flex-wrap: wrap; padding-block: 18px }
+h1 { font-size: 1.9rem; line-height: 1; letter-spacing: -.02em; color: var(--verde) }
+#situacao { flex: 1; font-size: 1.1rem }
+h2 { font-size: 1.25rem; line-height: 1.2 }
+
+main.largura { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; padding-block: 32px 64px }
+aside { display: grid; gap: 36px; align-content: start }
+.titulo { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px }
+
+button { font: 600 1rem/1 Barlow, sans-serif; color: #fff; background: var(--verde); border: 1px solid var(--verde); border-radius: 4px; padding: 11px 16px; cursor: pointer }
+button:hover { background: #084630 }
+button.discreto, .filtro button { background: transparent; color: var(--verde); border-color: transparent; padding: 9px 10px }
+button.discreto:hover, .filtro button:hover { background: #d3ddd6 }
+.filtro { display: flex; flex-wrap: wrap }
+.filtro button[aria-pressed=true] { background: var(--tinta); color: #fff }
+button:disabled { opacity: .5; cursor: default }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px }
+input, textarea { display: block; width: 100%; margin-top: 4px; font: 400 1rem/1.4 Barlow, sans-serif; color: inherit; background: var(--papel); border: 1px solid #7f8f86; border-radius: 4px; padding: 9px 11px }
+textarea, code, output, pre { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, monospace; font-size: .86rem }
+label { display: block; font-weight: 600; margin-top: 14px }
+small { font-weight: 400; color: var(--suave); font-size: .9rem }
+form > button { margin-top: 16px }
+.erro { color: var(--vermelho); font-weight: 600 }
+.erro:not(:empty) { margin-top: 12px }
+.linha { display: flex; gap: 10px; margin-top: 14px }
+.linha input { margin: 0 }
+#entrada { max-width: 520px; padding-block: 72px }
+#entrada label { font-size: 1.6rem }
+
+/* Cada entrega é um envelope; cada tentativa, um carimbo. */
+#lista { display: grid; gap: 12px }
+.envelope { background: var(--papel); border-radius: 3px; box-shadow: 0 1px 2px #16241d2e }
+.frente { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 16px 20px; min-height: 108px; align-items: center; cursor: pointer; list-style: none }
+.frente::-webkit-details-marker { display: none }
+.tipo { font-weight: 600; font-size: 1.2rem; overflow-wrap: anywhere }
+.para { color: var(--suave); overflow-wrap: anywhere }
+.fim { margin-top: 6px; font-weight: 600 }
+.entregue .fim { color: var(--verde) } .desistiu .fim { color: var(--vermelho) } .pendente .fim { color: var(--azul) }
+.carimbos { display: flex; align-items: center }
+.carimbo { width: 74px; height: 74px; flex: none; border: 2px solid; border-radius: 50%; outline: 1px solid; outline-offset: -7px; display: grid; place-content: center; text-align: center;
+  font: 600 .78rem/1.05 "Barlow Condensed", sans-serif; color: var(--vermelho); mix-blend-mode: multiply; rotate: var(--giro) }
+.carimbo + .carimbo { margin-left: -16px }
+.carimbo b { display: block; font-size: 1.45rem; line-height: .95 }
+.carimbo.bom { color: var(--verde) }
+.antes { color: var(--suave); margin-right: 8px }
+.novo .carimbo:last-child { animation: carimbar .28s cubic-bezier(.2, .9, .3, 1) }
+@keyframes carimbar { from { scale: 1.7; opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .novo .carimbo:last-child { animation: none } }
+
+.verso { border-top: 1px dashed var(--linha); padding: 14px 20px 20px }
+.verso li { display: grid; grid-template-columns: 8.5em 1fr auto; gap: 2px 14px; padding: 7px 0; border-bottom: 1px solid #e6ebe7 }
+.verso li > :first-child, .verso li > :last-child { color: var(--suave) }
+.verso pre { margin: 14px 0 0; padding: 12px; background: #f0f4f1; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto }
+.verso .resposta { display: block; color: var(--suave); overflow-wrap: anywhere }
+.verso button { margin-top: 14px }
+#vazio { padding: 40px 0; font-size: 1.1rem; max-width: 34em }
+#mais { margin-top: 14px }
+
+#destinos { margin: 12px 0 4px }
+#destinos > li { padding: 12px 0; border-top: 1px solid #b4c1b8 }
+#destinos strong { font-size: 1.05rem }
+#destinos .para { font-size: .95rem }
+#destinos .problema { color: var(--vermelho); font-weight: 600; font-size: .95rem }
+#destinos .acoes { margin: 4px 0 0 -10px; display: flex; flex-wrap: wrap }
+#destinos .acoes button { font-size: .95rem; padding: 8px 10px }
+summary { cursor: pointer }
+#novo > summary { color: var(--verde); font-weight: 600; padding: 12px 0; border-top: 1px solid #b4c1b8 }
+
+dialog { border: 0; border-radius: 4px; padding: 30px 26px 24px; max-width: 520px; width: calc(100% - 32px); color: inherit; background: var(--aereo) top / 100% 10px no-repeat var(--papel) }
+dialog::backdrop { background: #16241d99 }
+dialog p { margin-top: 8px }
+output { display: block; margin-top: 14px; padding: 12px; background: #f0f4f1; overflow-wrap: anywhere; user-select: all }
+
+@media (max-width: 860px) {
+  .largura { padding-inline: 16px }
+  main.largura { grid-template-columns: minmax(0, 1fr); padding-block: 24px 48px }
+}
+@media (max-width: 560px) {
+  #situacao { order: 3; flex-basis: 100% }
+  h1 { flex: 1 }
+  .filtro { margin-left: -6px } .filtro button { font-size: .94rem; padding: 9px 7px }
+  .frente { grid-template-columns: minmax(0, 1fr); gap: 12px }
+  .carimbo { width: 62px; height: 62px; font-size: .68rem } .carimbo b { font-size: 1.2rem }
+  .verso li { grid-template-columns: 1fr auto } .verso li > :nth-child(2) { grid-column: 1 / -1; grid-row: 2 }
+}

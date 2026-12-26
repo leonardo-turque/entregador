@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entregador</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b5a3c'/%3E%3Cpath d='M5 9h22v14H5z' fill='%23fff'/%3E%3Cpath d='M5 9l11 9 11-9' fill='none' stroke='%230b5a3c' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="painel.js"></script>
+</head>
+<body>
+<header>
+  <div class="largura">
+    <h1>Entregador</h1>
+    <p id="situacao" role="status"></p>
+    <button id="sair" class="discreto" hidden>Sair</button>
+  </div>
+</header>
+
+<form id="entrada" class="largura" hidden>
+  <label for="chave">Chave de acesso</label>
+  <p>É o valor de <code>CHAVE_API</code>, definido por quem instalou.</p>
+  <div class="linha"><input id="chave" type="password" autocomplete="current-password" required><button>Entrar</button></div>
+  <p class="erro" role="alert"></p>
+</form>
+
+<main class="largura" hidden>
+  <section id="entregas" aria-labelledby="t-entregas">
+    <div class="titulo">
+      <h2 id="t-entregas">Avisos</h2>
+      <div class="filtro" role="group" aria-label="Mostrar">
+        <button data-estado="" aria-pressed="true">Todos</button>
+        <button data-estado="pendente" aria-pressed="false">Esperando</button>
+        <button data-estado="entregue" aria-pressed="false">Entregues</button>
+        <button data-estado="desistiu" aria-pressed="false">Sem sucesso</button>
+      </div>
+    </div>
+    <ol id="lista"></ol>
+    <p id="vazio" hidden></p>
+    <button id="mais" class="discreto" hidden>Ver mais antigos</button>
+  </section>
+
+  <aside>
+    <section aria-labelledby="t-destinos">
+      <h2 id="t-destinos">Destinos</h2>
+      <ul id="destinos"></ul>
+      <details id="novo">
+        <summary>Cadastrar destino</summary>
+        <form>
+          <label>Endereço que recebe os avisos <input name="url" type="url" required placeholder="https://sualoja.com/avisos"></label>
+          <label>Nome <input name="descricao" maxlength="100" placeholder="Loja"></label>
+          <label>Só estes avisos <input name="eventos" placeholder="pagamento.*, conta.criada"><small>Deixe vazio para receber todos.</small></label>
+          <p class="erro" role="alert"></p>
+          <button>Cadastrar</button>
+        </form>
+      </details>
+    </section>
+    <section aria-labelledby="t-teste">
+      <h2 id="t-teste">Mandar um aviso</h2>
+      <form id="teste">
+        <label>Tipo <input name="tipo" required value="pagamento.aprovado" autocapitalize="off" spellcheck="false"></label>
+        <label>Dados (JSON) <textarea name="dados" rows="3" spellcheck="false">{"pedido": 1042, "valor": "189.90"}</textarea></label>
+        <p class="erro" role="alert"></p>
+        <button>Mandar</button>
+      </form>
+    </section>
+  </aside>
+</main>
+
+<dialog id="segredo" aria-labelledby="t-segredo">
+  <h2 id="t-segredo">Guarde este segredo agora</h2>
+  <p>Com ele o destino confere que o aviso veio mesmo daqui. Ele não aparece de novo.</p>
+  <output></output>
+  <p id="nota"></p>
+  <form method="dialog" class="linha"><button type="button" id="copiar">Copiar</button><button class="discreto">Já guardei</button></form>
+</dialog>
+</body>
+</html>
